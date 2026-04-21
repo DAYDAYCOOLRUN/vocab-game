@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>背单词游戏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── 顶部栏：关闭 / 进度条 / 生命值 ── -->
+    <header class="top-bar">
+      <button class="icon-btn" id="closeBtn" title="退出练习">✕</button>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="lives" id="livesDisplay"></div>
+    </header>
+
+    <!-- ── 答题区 ── -->
+    <main class="quiz-screen">
+      <p class="instruction">写出单词的中文意思</p>
+
+      <div class="word-card" id="wordCard">
+        <div class="word-text" id="wordText"></div>
+        <div class="word-meta" id="wordMeta"></div>
+      </div>
+
+      <div class="answer-area">
+        <input
+          id="answerInput"
+          class="answer-input"
+          type="text"
+          placeholder="在此输入中文含义…"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button id="checkBtn" class="btn-primary" disabled>检　查</button>
+      </div>
+    </main>
+
+    <!-- ── 得分飘字 ── -->
+    <span class="score-badge" id="scoreBadge"></span>
+
+    <!-- ── 底部反馈栏（答对/答错后上滑） ── -->
+    <div class="feedback-panel" id="feedbackPanel">
+      <div class="feedback-left">
+        <span class="feedback-icon" id="feedbackIcon"></span>
+        <div>
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div class="feedback-hint"  id="feedbackHint"></div>
+        </div>
+      </div>
+      <button class="btn-continue" id="continueBtn">继续</button>
+    </div>
+
+    <!-- ── 结果弹窗 ── -->
+    <div class="results-overlay" id="resultsOverlay">
+      <div class="results-card">
+        <div id="trophy" class="trophy"></div>
+        <h1 class="results-title">本轮完成！</h1>
+
+        <div class="stats-row">
+          <div class="stat correct">
+            <div class="stat-val" id="statCorrect">—</div>
+            <div class="stat-lbl">答对</div>
+          </div>
+          <div class="stat score">
+            <div class="stat-val" id="statScore">—</div>
+            <div class="stat-lbl">得分</div>
+          </div>
+          <div class="stat wrong">
+            <div class="stat-val" id="statWrong">—</div>
+            <div class="stat-lbl">答错</div>
+          </div>
+        </div>
+
+        <div id="wrongSection">
+          <h3 class="wrong-heading">错题本 📝</h3>
+          <ul class="wrong-list" id="wrongList"></ul>
+        </div>
+
+        <button class="btn-restart" id="restartBtn">再来一轮</button>
+      </div>
+    </div>
+
+  </div><!-- /.app -->
+
+  <script src="app.js"></script>
+</body>
+</html>
